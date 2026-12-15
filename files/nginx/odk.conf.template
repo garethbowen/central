@@ -23,6 +23,7 @@ map "$request_method::$uri$is_args$args" $cache_strategy {
 
   # central-frontend - unversioned
   ~^(GET|HEAD)::/$                            "revalidate";
+  # TODO make sure this is still right
   ~^(GET|HEAD)::/index\.html$                 "revalidate";
   ~^(GET|HEAD)::/android-chrome-192x192\.png$ "revalidate";
   ~^(GET|HEAD)::/android-chrome-512x512\.png$ "revalidate";
@@ -34,6 +35,10 @@ map "$request_method::$uri$is_args$args" $cache_strategy {
   ~^(GET|HEAD)::/fonts/.*\?\w+                "immutable";
   ~^(GET|HEAD)::/fonts/                       "revalidate";
   ~^(GET|HEAD)::/site\.webmanifest$           "revalidate";
+
+  # web-forms - unversioned
+  ~^(GET|HEAD)::/apps/forms/index\.html$      "revalidate";
+  ~^(GET|HEAD)::/manifest.webmanifest$        "revalidate";
 
   # central-frontend - versioned
   ~^(GET|HEAD)::/assets/ "immutable";
