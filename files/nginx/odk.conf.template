@@ -39,6 +39,7 @@ map "$request_method::$uri$is_args$args" $cache_strategy {
   # web-forms - unversioned
   ~^(GET|HEAD)::/apps/forms/index\.html$      "revalidate";
   ~^(GET|HEAD)::/manifest.webmanifest$        "revalidate";
+  ~^(GET|HEAD)::/wf-init-check.js$            "revalidate";
 
   # central-frontend - versioned
   ~^(GET|HEAD)::/assets/ "immutable";
